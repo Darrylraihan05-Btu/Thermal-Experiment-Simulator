@@ -1,14 +1,3 @@
-/*
- * SIMULASI LABORATORIUM EKSPERIMEN TERMAL
- * Algoritmalar ve Programlama - Proje Odevi
- *
- * Kompilasi:
- * gcc -std=c11 -Wall -Wextra -pedantic main.c -o laboratuvar
- *
- * Catatan: Program C konsol tabanlidir. Malzeme verileri ve formuller
- * proje dokumanindaki siraya ve degerlere gore duzenlenmistir.
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -45,7 +34,7 @@ const double isiIletkenligi[MALZEME_SAYISI] = {
 static void satirTemizle(void) {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF) {
-        /* Satirin kalanini temizle. */
+        
     }
 }
 
@@ -91,7 +80,7 @@ static double sayiOku(const char *istem) {
 
 static double negatifOlmayanOku(const char *istem) {
     double deger = sayiOku(istem);
-    /* Proje kurali: negatif fiziksel buyuklukler ternary ile pozitife cevrilir. */
+   
     deger = (deger < 0.0) ? -deger : deger;
     return deger;
 }
@@ -173,7 +162,7 @@ static void tutanakBaslik(const char *ad, const char *sicil,
     printf("-----------------------------------------------\n");
 }
 
-/* 1. Isı miktari: Q = m * c * deltaT */
+
 static int isiMiktariDeneyi(const char *ad, const char *sicil) {
     double m = negatifOlmayanOku("Cismin kutlesi m (kg): ");
     double deltaT = sayiOku("Sicaklik degisimi DeltaT (C): ");
@@ -197,7 +186,7 @@ static int isiMiktariDeneyi(const char *ad, const char *sicil) {
     return 1;
 }
 
-/* 2. Sicaklik degisimi: deltaT = Q / (m * c) */
+
 static int sicaklikDegisimiDeneyi(const char *ad, const char *sicil) {
     double Q = sayiOku("Cisme verilen isi Q (J): ");
     double m;
@@ -222,7 +211,7 @@ static int sicaklikDegisimiDeneyi(const char *ad, const char *sicil) {
     return 1;
 }
 
-/* 3. Kutle: m = rho * V */
+
 static int kutleOlcumDeneyi(const char *ad, const char *sicil) {
     double V = negatifOlmayanOku("Numune hacmi V (m^3): ");
     double *sonuclar = sonucDizisiOlustur();
@@ -240,7 +229,7 @@ static int kutleOlcumDeneyi(const char *ad, const char *sicil) {
     return 1;
 }
 
-/* 4. Isi sigasi: C = rho * V * c */
+
 static int isiSigasiDeneyi(const char *ad, const char *sicil) {
     double V = negatifOlmayanOku("Numune hacmi V (m^3): ");
     double *sonuclar = sonucDizisiOlustur();
@@ -260,7 +249,7 @@ static int isiSigasiDeneyi(const char *ad, const char *sicil) {
     return 1;
 }
 
-/* 5. Boyca uzama: deltaL = L0 * alpha * deltaT */
+
 static int boycaUzamaDeneyi(const char *ad, const char *sicil) {
     double L0 = negatifOlmayanOku("Cubugun ilk boyu L0 (m): ");
     double deltaT = sayiOku("Sicaklik degisimi DeltaT (C): ");
@@ -284,7 +273,7 @@ static int boycaUzamaDeneyi(const char *ad, const char *sicil) {
     return 1;
 }
 
-/* 6. Hacimce genlesme: deltaV = V0 * 3 * alpha * deltaT */
+
 static int hacimGenlesmeDeneyi(const char *ad, const char *sicil) {
     double V0 = negatifOlmayanOku("Cismin ilk hacmi V0 (m^3): ");
     double deltaT = sayiOku("Sicaklik degisimi DeltaT (C): ");
@@ -303,7 +292,7 @@ static int hacimGenlesmeDeneyi(const char *ad, const char *sicil) {
     return 1;
 }
 
-/* 7. Isi iletimi: P = k * A * (T1 - T2) / d */
+
 static int isiIletimiDeneyi(const char *ad, const char *sicil) {
     double A = negatifOlmayanOku("Levha alani A (m^2): ");
     double d;
@@ -333,7 +322,7 @@ static int isiIletimiDeneyi(const char *ad, const char *sicil) {
     return 1;
 }
 
-/* 8. Isitici suresi: t = m * c * deltaT / P */
+
 static int isiticiSuresiDeneyi(const char *ad, const char *sicil) {
     double m = negatifOlmayanOku("Cismin kutlesi m (kg): ");
     double deltaT;
@@ -371,7 +360,7 @@ static int isiticiSuresiDeneyi(const char *ad, const char *sicil) {
     return 1;
 }
 
-/* 9. Isil denge: Tson = (m1*c*T1 + m2*csu*T2) / (m1*c + m2*csu) */
+
 static int isilDengeDeneyi(const char *ad, const char *sicil) {
     double m1, T1, m2, T2;
     double *sonuclar;
@@ -455,7 +444,7 @@ int main(void) {
             case 7: tamamlananDeney += isiIletimiDeneyi(muhendisAdi, sicilNo); break;
             case 8: tamamlananDeney += isiticiSuresiDeneyi(muhendisAdi, sicilNo); break;
             case 9: tamamlananDeney += isilDengeDeneyi(muhendisAdi, sicilNo); break;
-            default: /* secimOku araligi zaten kontrol eder. */ break;
+            default:     break;
         }
     }
 
